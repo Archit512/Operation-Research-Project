@@ -1,19 +1,21 @@
 # Operation Research Project
 
+Simulates and optimizes how an omnichannel retailer fulfils online orders from store inventory, comparing three policies: MFP, TMFP and OSIP.
+
 ## Structure
 
 - `src/simulation/` — Simulation and policy scripts
 - `src/optimization/` — MILP optimization
 - `src/visualization/` — Visualization scripts
-- `Dataset/` — Source CSV data (previously duplicated under `data/raw/`)
-- `results/` — Output files
+- `src/interactive/` — Interactive decision tool
+- `data/raw/` — Source CSV data
 - `requirements.txt` — Python dependencies
 
 ## Usage
 
 1. **Install dependencies**
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements.txt pandas
    ```
    For MILP, install GLPK and add to PATH.
 
@@ -61,21 +63,20 @@
 ### Interactive Tools (`src/interactive/`)
 - `osip_decision_tool.py` — Interactive OSIP decision maker
 
-## Issues & Improvements
+## Notes
 
-- Original simulation assigned all demand to one store. Fixed in `sim_corrected.py`.
-- Policy comparison shows which policy (MFP/TMFP/OSIP) performs best under different scenarios.
-- MILP optimization provides theoretical upper bound benchmark for policy performance.
-- Visualizations help communicate results and compare approaches.
+- The original simulation assigned all demand to one store. `sim_corrected.py` fixes this.
+- `policy_comparison.py` runs all three policies over the same 7-day period and compares profit, fulfillment and holding cost.
+- The MILP model gives a theoretical upper bound to compare the policies against.
 
 ## Data
 
-Raw data now lives only in `Dataset/` (duplicate `data/raw/` placeholders removed). Outputs and results go in `results/`.
+Raw data is in `data/raw/`. The MILP script prints its results and opens its plots in a window.
 
 ## Requirements
 
 - Python 3.x
-- numpy, scipy, matplotlib, pyomo
+- numpy, scipy, matplotlib, pyomo, pandas
 - GLPK (for MILP)
 
 ## References and Sources
@@ -105,7 +106,3 @@ Raw data now lives only in `Dataset/` (duplicate `data/raw/` placeholders remove
 - **GLPK** - GNU Linear Programming Kit (open-source solver)
 - **NumPy/SciPy** - Numerical computing and statistical distributions
 - **Matplotlib** - Data visualization
-
----
-
-For details, see comments in each script and the full documentation above.
